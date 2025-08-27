@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DIASdev — Portfólio</title>
+  <meta name="description" content="DIASdev — Portfólio fictício. Senha: DIAS123" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1:#060607;
+      --bg-2:#0b0b0d;
+      --red:#b00017;        /* vermelho sangue */
+      --red-2:#e0102a;
+      --glass: rgba(255,255,255,.03);
+      --muted:#9aa0aa;
+      --card-shadow: 0 18px 40px rgba(0,0,0,.6);
+      --glass-border: rgba(255,255,255,.04);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; font-family:'Outfit',system-ui,-apple-system,Segoe UI,Roboto,Arial; background:
+      radial-gradient(800px 500px at 10% 10%, rgba(224,16,42,.06), transparent 12%),
+      radial-gradient(700px 420px at 90% 80%, rgba(176,0,23,.04), transparent 12%),
+      linear-gradient(180deg,var(--bg-1),var(--bg-2)); color:#eef2f6; -webkit-font-smoothing:antialiased;}
+    a{color:inherit}
+    .page{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px; position:relative; overflow:hidden;}
+
+    /* decorative particles */
+    .particles{position:absolute; inset:0; pointer-events:none; z-index:0; overflow:hidden}
+    .particle{
+      position:absolute; width:6px; height:6px; border-radius:50%;
+      background:linear-gradient(180deg,var(--red-2),var(--red));
+      filter:blur(6px); opacity:.08; transform:translateY(120vh);
+      animation:rise linear infinite;
+    }
+    @keyframes rise{from{transform:translateY(120vh) scale(.6); opacity:.02} to{transform:translateY(-20vh) scale(1); opacity:.2}}
+
+    /* layout of centered views */
+    .viewport{width:100%; max-width:1100px; z-index:2; display:grid; place-items:center; pointer-events:auto}
+    .view{width:100%; display:block; transition:opacity .55s ease, transform .55s cubic-bezier(.2,.9,.2,1); opacity:0; transform:translateY(12px) scale(.995); pointer-events:none}
+    .view.active{opacity:1; transform:translateY(0) scale(1); pointer-events:auto}
+
+    /* card base */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius); padding:26px; box-shadow:var(--card-shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    /* BRAND */
+    .brand{position:absolute; top:20px; left:20px; font-weight:800; letter-spacing:.6px; font-size:18px; background:linear-gradient(180deg, rgba(176,0,23,.12), rgba(176,0,23,.02)); padding:.45rem .9rem; border-radius:12px; border:1px solid rgba(224,16,42,.18); z-index:3}
+    .brand .dot{color:var(--red-2)}
+
+    /* GATE (login) */
+    .gate{max-width:640px; width:100%; text-align:center}
+    .gate h1{font-size:42px; margin:0 0 6px; letter-spacing:.6px; line-height:1}
+    .gate .subtitle{color:var(--muted); margin-bottom:16px}
+    /* typing title (subtle) */
+    .typing {color:var(--red-2); font-weight:800; display:inline-block; white-space:nowrap; overflow:hidden; border-right:2px solid rgba(255,255,255,.08); padding-right:.25rem}
+
+    .gate .formRow{display:flex; gap:12px; align-items:center; justify-content:center; margin-top:12px}
+    .inputWrap{flex:1; display:flex; align-items:center; gap:10px; background:var(--glass); padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.04)}
+    .inputWrap svg{opacity:.95}
+    input#pass{background:transparent; border:0; outline:0; color:#fff; font-size:16px; width:100%}
+    button#btn-enter{background:linear-gradient(180deg,var(--red-2),var(--red)); border:0; padding:11px 16px; border-radius:10px; color:#fff; font-weight:700; cursor:pointer; box-shadow:0 8px 30px rgba(176,0,23,.28); transition:transform .12s ease, filter .12s ease}
+    button#btn-enter:active{transform:translateY(1px)}
+    button#btn-enter:hover{filter:brightness(1.05)}
+    .hint{font-size:13px; color:var(--muted); margin-top:10px}
+    .status{height:20px; margin-top:10px; font-weight:700}
+
+    /* neon border decoration around card */
+    .neon{
+      position:relative; border-radius:var(--radius); padding:2px;
+    }
+    .neon::before{
+      content:""; position:absolute; inset:0; z-index:-1; border-radius:calc(var(--radius) + 8px);
+      background:linear-gradient(90deg, rgba(224,16,42,.02), rgba(224,16,42,.02));
+      box-shadow: 0 0 30px rgba(224,16,42,.06), inset 0 0 18px rgba(224,16,42,.03);
+      pointer-events:none;
+    }
+
+    /* PORTFÓLIO layout */
+    .portfolio{display:grid; grid-template-columns:1.2fr .8fr; gap:18px; align-items:start}
+    @media (max-width:980px){ .portfolio{grid-template-columns:1fr} }
+    .hero{padding:18px; border-radius:14px; background:linear-gradient(120deg, rgba(176,0,23,.04), rgba(20,20,24,.6)); border:1px solid rgba(255,255,255,.03)}
+    .badge{display:inline-block; padding:8px 12px; border-radius:999px; background:rgba(224,16,42,.12); border:1px solid rgba(224,16,42,.22); color:#fff; font-weight:700}
+    .hero h2{margin:10px 0 6px; font-size:26px}
+    .hero p{color:#dfe4ea; margin:0}
+
+    .card h3{margin:0 0 10px}
+    .timeline{padding:12px}
+    .timeline .year{margin-bottom:12px; padding-left:12px; border-left:3px solid rgba(224,16,42,.12)}
+    .pill{display:inline-block; margin-right:6px; padding:4px 8px; border-radius:999px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.04); font-size:12px; color:#e9eef6}
+
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+    .stat{padding:12px; border-radius:12px; background:linear-gradient(180deg, rgba(176,0,23,.06), rgba(255,255,255,.01)); text-align:center; color:#fff}
+    .stat strong{display:block; font-size:20px}
+
+    footer{position:fixed; right:18px; bottom:12px; color:var(--muted); font-size:13px; z-index:3}
+
+    /* subtle animations */
+    .fadeIn{animation:fadeIn .8s ease both}
+    @keyframes fadeIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+    /* small shake for error */
+    .shake{animation:shake .55s cubic-bezier(.36,.07,.19,.97) both}
+    @keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+
+    /* responsive tweaks */
+    @media (max-width:520px){
+      .gate h1{font-size:28px}
+      .hero h2{font-size:20px}
+      button#btn-enter{padding:10px 12px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page" role="main">
+    <div class="brand" aria-hidden="true">DIAS<span class="dot">dev</span></div>
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+    <div class="viewport">
+
+      <!-- VIEW 1: GATE -->
+      <section id="view-gate" class="view active" aria-labelledby="gate-title">
+        <div class="card neon gate fadeIn" id="gate-card" role="region" aria-label="Gate de entrada">
+          <h1 id="gate-title">DIASdev</h1>
+          <div style="height:6px"></div>
+          <div class="typing" id="typingTitle" aria-hidden="true">Bem-vinda(o), Mah</div>
+          <p class="subtitle" style="margin-top:8px">Insira a senha para acessar meu portfólio — toque, digite e surpreenda-se.</p>
+
+          <div class="formRow" style="margin-top:14px">
+            <div class="inputWrap" style="min-width:0; max-width:520px; width:100%">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 11H7V8a5 5 0 1110 0v3z" stroke="#fff" opacity=".95" stroke-width="1.5"/><rect x="4" y="11" width="16" height="9" rx="2" stroke="#fff" opacity=".95" stroke-width="1.5"/></svg>
+              <input id="pass" type="password" placeholder="Senha de acesso" aria-label="Senha de acesso" autocomplete="off" />
+            </div>
+            <button id="btn-enter" class="btn" aria-label="Entrar">Entrar</button>
+          </div>
+
+          <div class="status" id="status" aria-live="polite"></div>
+          <div class="hint">Dica: a senha é <strong>DIAS123</strong></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: PORTFÓLIO -->
+      <section id="view-portfolio" class="view" aria-labelledby="portfolio-title">
+        <div style="width:100%; max-width:1100px;">
+          <div class="portfolio fadeIn">
+            <div class="card hero">
+              <div class="badge">De <strong>DIASdev</strong> para <strong>Mah</strong></div>
+              <h2 id="portfolio-title" style="margin-top:10px">Construindo experiências digitais com foco, performance e identidade</h2>
+              <p style="margin-top:8px">Resumo da trajetória fictícia desde 2017 — feitos inventados pra impressionar Mah 😉</p>
+
+              <div class="stats" style="margin-top:14px">
+                <div class="stat"><strong id="kpi-1">0</strong><span>Commits</span></div>
+                <div class="stat"><strong id="kpi-2">0</strong><span>Projetos</span></div>
+                <div class="stat"><strong id="kpi-3">0</strong><span>Cafés</span></div>
+              </div>
+            </div>
+
+            <aside style="display:flex; flex-direction:column; gap:12px">
+              <div class="card">
+                <h3>Projetos em destaque</h3>
+                <ul style="margin:8px 0 0; padding-left:18px; line-height:1.6; color:#dfe6ee">
+                  <li><strong>MahBoard</strong> — dashboard interativo com microinterações.</li>
+                  <li><strong>BlackPulse</strong> — landing com performance e visual ousado.</li>
+                  <li><strong>RedShift</strong> — biblioteca de UI components tema vermelho/preto.</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+
+          <div style="margin-top:18px" class="card fadeIn">
+            <h3>Linha do tempo (2017 — 2025)</h3>
+            <div class="timeline" style="margin-top:8px">
+              <div class="year"><strong style="color:var(--red-2)">2017:</strong> Comecei a programar em C e montei meus primeiros projetos de console. <span class="pill">HTML</span></div>
+              <div class="year"><strong style="color:var(--red-2)">2018:</strong> Criei meu primeiro site pessoal e entrei em freelas de front-end. <span class="pill">JS</span></div>
+              <div class="year"><strong style="color:var(--red-2)">2019:</strong> Participei de hackathons e ganhei destaque em projetos open-source. <span class="pill">UI/UX</span></div>
+              <div class="year"><strong style="color:var(--red-2)">2020:</strong> Transformei projetos em PWAs com suporte offline. <span class="pill">PWA</span></div>
+              <div class="year"><strong style="color:var(--red-2)">2021:</strong> Otimizações agressivas: -54% no load. <span class="pill">Performance</span></div>
+              <div class="year"><strong style="color:var(--red-2)">2022:</strong> Microinterações e motion com propósito. <span class="pill">Animation</span></div>
+              <div class="year"><strong style="color:var(--red-2)">2023:</strong> APIs e integrações em dashboards. <span class="pill">REST</span></div>
+              <div class="year"><strong style="color:var(--red-2)">2024:</strong> Acessibilidade como padrão. <span class="pill">WCAG</span></div>
+              <div class="year"><strong style="color:var(--red-2)">2025:</strong> Este portfólio fictício — DIASdev pra Mah. <span class="pill">Animação</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>© <span id="year"></span> DIASdev — Tema vermelho sangue</footer>
+  </div>
+
+  <script>
+    /* ===== particles ===== */
+    const partRoot = document.getElementById('particles');
+    for(let i=0;i<36;i++){
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = 2 + Math.random()*8;
+      p.style.width = size + 'px'; p.style.height = size + 'px';
+      p.style.left = Math.random()*100 + '%';
+      p.style.top = Math.random()*100 + '%';
+      p.style.animationDuration = (8 + Math.random()*14) + 's';
+      p.style.animationDelay = (-Math.random()*12) + 's';
+      p.style.opacity = 0.04 + Math.random()*0.18;
+      partRoot.appendChild(p);
+    }
+
+    /* ===== elements ===== */
+    const PASS = 'DIAS123';
+    const input = document.getElementById('pass');
+    const btn = document.getElementById('btn-enter');
+    const status = document.getElementById('status');
+    const viewGate = document.getElementById('view-gate');
+    const viewPort = document.getElementById('view-portfolio');
+    const gateCard = document.getElementById('gate-card');
+
+    function showError(msg){
+      status.textContent = msg;
+      status.style.color = '#ff6b6b';
+      gateCard.classList.remove('shake'); void gateCard.offsetWidth; gateCard.classList.add('shake');
+      setTimeout(()=> status.textContent = '', 2500);
+    }
+
+    function unlock(){
+      status.innerHTML = '✔ Acesso permitido';
+      status.style.color = '#b7ffd6';
+      // cinematic transition
+      viewGate.classList.remove('active');
+      setTimeout(()=> {
+        viewPort.classList.add('active');
+        // animate KPIs
+        animateCount(document.getElementById('kpi-1'), 1532, 1200);
+        animateCount(document.getElementById('kpi-2'), 27, 1000);
+        animateCount(document.getElementById('kpi-3'), 842, 1300);
+        status.textContent = '';
+      }, 420);
+    }
+
+    function check(){
+      const v = (input.value || '').trim();
+      if(v === PASS) unlock();
+      else showError('Senha incorreta — tenta novamente.');
+    }
+
+    btn.addEventListener('click', check);
+    input.addEventListener('keydown', (e) => { if(e.key === 'Enter') check(); });
+
+    /* KPI counter */
+    function animateCount(el, to, ms){
+      const start = performance.now();
+      function frame(now){
+        const p = Math.min(1, (now - start)/ms);
+        el.textContent = Math.floor(p * to).toLocaleString('pt-BR');
+        if(p < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* typing effect for small welcome */
+    const typingEl = document.getElementById('typingTitle');
+    const message = 'Bem-vinda(o), Mah';
+    let ti = 0;
+    function typeTick(){
+      if(ti <= message.length){
+        typingEl.textContent = message.substring(0,ti);
+        ti++;
+        setTimeout(typeTick, 45);
+      } else {
+        // blink cursor simulation
+        setInterval(()=> {
+          typingEl.style.borderRight = typingEl.style.borderRight ? '' : '2px solid rgba(255,255,255,.08)';
+        }, 600);
+      }
+    }
+    setTimeout(typeTick, 350);
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* make sure both views centered on load */
+    window.addEventListener('load', ()=> {
+      // ensure gate visible on mobile top offset
+      viewGate.classList.add('active');
+    });
+  </script>
+</body>
+</html>
